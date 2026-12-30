@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+:root {
+  --color-graphite: #0d1014;
+  --color-charcoal: #151921;
+  --color-steel-light: #f2f4f7;
+  --color-weld: #e68a1e;
+  --color-weld-dark: #cc7614;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --color-graphite: #0d1014;
+  --color-charcoal: #151921;
+  --color-steel-light: #f2f4f7;
+  --color-weld: #e68a1e;
+  --color-weld-dark: #cc7614;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #0d1014;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
