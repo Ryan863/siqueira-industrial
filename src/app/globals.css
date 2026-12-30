@@ -11,6 +11,7 @@
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
   --color-graphite: #0d1014;
   --color-charcoal: #151921;
   --color-steel-light: #f2f4f7;
@@ -34,10 +35,37 @@ body {
   font-family: var(--font-display);
 }
 
+.font-mono {
+  font-family: var(--font-mono);
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
 .film-grain {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.bg-tech-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-tech-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(13, 16, 20, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 16, 20, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.steel-sheen {
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.015) 45%,
+    rgba(230, 138, 30, 0.05) 100%
+  );
 }

@@ -21,19 +21,41 @@ export function LandingShell({ children }: { children: ReactNode }) {
           y: 26,
           opacity: 0,
           duration: 0.75,
-          stagger: 0.1,
+          stagger: 0.09,
           ease: "power3.out",
           clearProps: "transform,opacity",
         });
 
         gsap.from(".hero-pillar", {
-          y: 20,
+          y: 18,
           opacity: 0,
-          duration: 0.65,
-          stagger: 0.08,
+          duration: 0.6,
+          stagger: 0.07,
           delay: 0.25,
           ease: "power2.out",
           clearProps: "transform,opacity",
+        });
+
+        gsap.to(".hero-parallax", {
+          yPercent: 12,
+          ease: "none",
+          scrollTrigger: {
+            trigger: "#topo",
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+
+        gsap.to(".footer-parallax", {
+          yPercent: 10,
+          ease: "none",
+          scrollTrigger: {
+            trigger: "footer",
+            start: "top bottom",
+            end: "bottom bottom",
+            scrub: true,
+          },
         });
 
         gsap.utils.toArray<HTMLElement>(".reveal-block").forEach((el) => {

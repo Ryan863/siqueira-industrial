@@ -180,6 +180,9 @@ export const SEGMENTS = [
     title: "Industrial",
     summary:
       "Manutenção de máquinas e equipamentos para indústrias de alimentos, bebidas e fumo, além de peças e estruturas em aço e inox.",
+    image: "/images/srv-manutencao.jpg",
+    imageAlt:
+      "Maquinário industrial em aço inox escovado para indústrias de alimentos e bebidas",
     whatsappMessage:
       "Olá! Preciso de atendimento para o segmento Industrial (manutenção de máquinas ou projeto em aço/inox).",
   },
@@ -188,6 +191,9 @@ export const SEGMENTS = [
     title: "Comercial",
     summary:
       "Mobiliário, bancadas e estruturas sob medida em aço inox para buffets, restaurantes, cozinhas comerciais e estabelecimentos.",
+    image: "/images/srv-buffet.jpg",
+    imageAlt:
+      "Bancadas e estruturas personalizadas em aço inox escovado para buffets e restaurantes",
     whatsappMessage:
       "Olá! Preciso de orçamento para o segmento Comercial (estruturas ou mobiliário em aço inox sob medida).",
   },
@@ -196,6 +202,9 @@ export const SEGMENTS = [
     title: "Predial",
     summary:
       "Soluções técnicas, suportes e estruturas personalizadas em aço e inox para condomínios, acessos e edificações.",
+    image: "/images/srv-aco.jpg",
+    imageAlt:
+      "Estruturas metálicas e corrimãos sob medida em aço e inox para ambientes prediais",
     whatsappMessage:
       "Olá! Preciso de orçamento para o segmento Predial (soluções sob medida em aço e inox).",
   },
@@ -204,6 +213,9 @@ export const SEGMENTS = [
     title: "Residencial",
     summary:
       "Projetos personalizados em aço e inox sob medida com acabamento durável e execução técnica cuidadosa.",
+    image: "/images/srv-inox.jpg",
+    imageAlt:
+      "Peças e estruturas personalizadas em aço inox escovado fabricadas sob medida",
     whatsappMessage:
       "Olá! Preciso de orçamento para um projeto Residencial sob medida em aço ou inox.",
   },

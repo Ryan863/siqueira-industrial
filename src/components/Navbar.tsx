@@ -6,6 +6,27 @@ import { NAV_LINKS, SIQUEIRA_INFO } from "@/data/siqueira";
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y >= 32);
+
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
+      if (maxScroll > 0) {
+        setScrollProgress(Math.min(1, Math.max(0, y / maxScroll)));
+      } else {
+        setScrollProgress(0);
+      }
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) {
@@ -28,23 +49,30 @@ export function Navbar() {
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0D1014]/88 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+          scrolled
+            ? "border-b border-white/12 bg-[#0D1014]/90 shadow-2xl shadow-black/30 backdrop-blur-xl"
+            : "border-b border-white/8 bg-gradient-to-b from-[#0D1014]/85 via-[#0D1014]/55 to-transparent backdrop-blur-sm"
+        }`}
+      >
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:h-[72px] lg:px-8">
         <a
           href="#topo"
           className="group flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E68A1E]"
         >
           <span
             aria-hidden="true"
-            className="grid h-7 w-7 place-items-center rounded-sm border border-[#E68A1E]/60 bg-[#151921]"
+            className="grid h-8 w-8 place-items-center rounded-sm border border-[#E68A1E]/60 bg-[#151921]/90 transition-colors group-hover:border-[#E68A1E]"
           >
-            <span className="h-2.5 w-2.5 rounded-[1px] bg-[#E68A1E] transition-transform duration-300 group-hover:scale-110" />
+            <span className="h-2.5 w-2.5 rounded-[1px] bg-[#E68A1E] transition-transform duration-300 group-hover:rotate-45 group-hover:scale-110" />
           </span>
           <span className="flex flex-col leading-none">
-            <span className="font-display text-sm font-bold tracking-[0.12em] text-white uppercase sm:text-base">
+            <span className="font-display text-sm font-bold tracking-[0.14em] text-white uppercase sm:text-base">
               SIQUEIRA INDUSTRIAL
             </span>
-            <span className="mt-1 text-[10px] font-medium tracking-[0.22em] text-white/55 uppercase">
+            <span className="font-mono mt-1 text-[10px] font-medium tracking-[0.22em] text-white/60 uppercase">
               CHAPECÓ • SC
             </span>
           </span>
@@ -58,9 +86,13 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-[11px] font-medium tracking-[0.18em] text-white/75 uppercase transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E68A1E]"
+              className="group relative py-2 text-[11px] font-medium tracking-[0.18em] text-white/75 uppercase transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E68A1E]"
             >
-              {link.label}
+              <span>{link.label}</span>
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-[1.5px] origin-left scale-x-0 bg-[#E68A1E] transition-transform duration-300 group-hover:scale-x-100"
+              />
             </a>
           ))}
         </nav>
@@ -82,7 +114,7 @@ export function Navbar() {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-sm border border-white/15 bg-white/[0.04] text-white transition-colors hover:border-white/30 lg:hidden"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-sm border border-white/15 bg-white/[0.05] text-white transition-colors hover:border-white/35 lg:hidden"
           >
             {menuOpen ? (
               <X className="h-5 w-5 stroke-[1.75]" aria-hidden="true" />
@@ -93,21 +125,29 @@ export function Navbar() {
         </div>
       </div>
 
-      {menuOpen && (
+      {/* Barra ultrafina de progresso de leitura */}
+      <div
+        aria-hidden="true"
+        className="h-[2px] w-full origin-left bg-[#E68A1E] transition-transform duration-75"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+      />
+    </header>
+
+    {menuOpen && (
         <div
           id="mobile-nav-drawer"
           className="fixed inset-x-0 top-16 bottom-0 z-50 flex flex-col justify-between overflow-y-auto border-t border-white/10 bg-[#0D1014] px-6 py-8 lg:hidden"
         >
-          <nav aria-label="Navegação mobile" className="flex flex-col gap-2">
+          <nav aria-label="Navegação mobile" className="flex flex-col gap-1">
             {NAV_LINKS.map((link, index) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="flex min-h-[52px] items-center justify-between border-b border-white/10 py-3 font-display text-xl font-semibold tracking-tight text-white uppercase transition-colors hover:text-[#E68A1E]"
+                className="flex min-h-[54px] items-center justify-between border-b border-white/10 py-3 font-display text-xl font-semibold tracking-tight text-white uppercase transition-colors hover:text-[#E68A1E]"
               >
                 <span>{link.label}</span>
-                <span className="tabular-nums text-xs tracking-[0.2em] text-white/45">
+                <span className="font-mono tabular-nums text-xs tracking-[0.2em] text-[#E68A1E]">
                   0{index + 1}
                 </span>
               </a>
@@ -115,12 +155,14 @@ export function Navbar() {
           </nav>
 
           <div className="mt-8 space-y-5 border-t border-white/10 pt-6">
-            <div className="space-y-1 text-xs text-white/65">
-              <p className="font-semibold tracking-[0.16em] text-[#E68A1E] uppercase">
+            <div className="space-y-1.5 text-xs text-white/70">
+              <p className="font-mono font-semibold tracking-[0.16em] text-[#E68A1E] uppercase">
                 Atendimento Direto — Chapecó/SC
               </p>
               <p>{SIQUEIRA_INFO.address.full}</p>
-              <p className="tabular-nums">{SIQUEIRA_INFO.phoneDisplay}</p>
+              <p className="tabular-nums font-medium text-white">
+                {SIQUEIRA_INFO.phoneDisplay}
+              </p>
             </div>
             <a
               href={SIQUEIRA_INFO.defaultWhatsAppUrl}
@@ -135,6 +177,6 @@ export function Navbar() {
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }
